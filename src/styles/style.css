@@ -302,6 +302,82 @@ a {
   --float-delay: -0.6s;
 }
 
+.map-asset {
+  --asset-angle: 0deg;
+  --asset-float: 4px;
+  position: absolute;
+  z-index: 2;
+  display: block;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 50% 92%;
+  filter:
+    saturate(0.82)
+    brightness(1.04)
+    drop-shadow(0 12px 14px rgba(67, 103, 53, 0.14));
+  animation: assetBreathe 8s ease-in-out infinite;
+}
+
+.map-asset--oak-left {
+  left: 4%;
+  top: 17%;
+  width: clamp(104px, 10vw, 158px);
+  --asset-angle: -4deg;
+  animation-delay: -2.4s;
+}
+
+.map-asset--oak-center {
+  left: 60%;
+  bottom: 8%;
+  width: clamp(92px, 8.5vw, 136px);
+  --asset-angle: 3deg;
+  animation-delay: -5.1s;
+}
+
+.map-asset--pine-top {
+  left: 29%;
+  top: 8%;
+  width: clamp(48px, 4.6vw, 72px);
+  --asset-angle: -2deg;
+  animation-delay: -3.2s;
+}
+
+.map-asset--shrine {
+  left: 8%;
+  bottom: 27%;
+  width: clamp(62px, 6.2vw, 92px);
+  --asset-angle: -3deg;
+  --asset-float: 2px;
+  animation-delay: -4.4s;
+}
+
+.map-asset--flowered-bush {
+  right: 7%;
+  top: 38%;
+  width: clamp(100px, 10vw, 154px);
+  --asset-angle: -4deg;
+  animation-delay: -2s;
+}
+
+.map-asset--log-stack {
+  left: 31%;
+  bottom: 10%;
+  width: clamp(44px, 4.3vw, 66px);
+  --asset-angle: 4deg;
+  --asset-float: 2px;
+  animation-delay: -5.7s;
+}
+
+.map-asset--rock {
+  right: 22%;
+  top: 30%;
+  width: clamp(58px, 5.8vw, 86px);
+  --asset-angle: -8deg;
+  --asset-float: 2px;
+  animation-delay: -3.8s;
+}
+
 .scene--intro::before,
 .district::before,
 .district::after {
@@ -1579,6 +1655,18 @@ main {
   }
 }
 
+@keyframes assetBreathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--asset-angle));
+  }
+
+  50% {
+    transform: translate3d(0, calc(var(--asset-float) * -1), 0)
+      rotate(calc(var(--asset-angle) + 0.7deg));
+  }
+}
+
 @keyframes sway {
   0%,
   100% {
@@ -1642,6 +1730,7 @@ main {
   }
 
   .kite,
+  .map-asset,
   .paper-boat,
   .scene--intro > .mailbox,
   .scene--intro > .flower-bed,
@@ -1960,6 +2049,7 @@ main {
   }
 
   .scene > .tree,
+  .scene > .map-asset,
   .scene > .apple,
   .scene > .spark,
   .scene > .market-sign,
@@ -3401,7 +3491,7 @@ main {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(68, 113, 138, 0.34);
+  background: rgba(78, 111, 100, 0.42);
   box-shadow: 0 0 0 3px rgba(255, 250, 242, 0.6);
   opacity: 0.72;
   transition:
@@ -3414,13 +3504,13 @@ main {
 .article-dot-link:hover,
 .article-dot-link:focus-visible {
   opacity: 1;
-  background: rgba(247, 167, 101, 0.92);
+  background: var(--leaf);
   transform: scale(1.14);
 }
 
 .article-dot-link.is-active {
   opacity: 1;
-  background: rgba(247, 167, 101, 0.96);
+  background: var(--leaf);
   box-shadow: 0 0 0 3px rgba(255, 250, 242, 0.8);
   transform: scale(1.24);
 }
@@ -3434,14 +3524,14 @@ main {
   width: var(--article-directory-width);
   max-height: min(60vh, 520px);
   overflow-y: auto;
-  scrollbar-color: rgba(247, 167, 101, 0.5) rgba(255, 247, 234, 0.58);
+  scrollbar-color: rgba(93, 140, 92, 0.56) rgba(227, 239, 209, 0.72);
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(23, 55, 45, 0.12);
   border-radius: 24px;
-  background: rgba(255, 250, 242, 0.96);
-  box-shadow: 0 18px 40px rgba(144, 126, 88, 0.14);
+  background: rgb(255, 250, 242);
+  box-shadow: 0 18px 40px rgba(67, 100, 65, 0.16);
   z-index: 1;
   opacity: 0;
   pointer-events: none;
@@ -3458,17 +3548,17 @@ main {
 .article-directory-panel::-webkit-scrollbar-track {
   margin: 14px 0;
   border-radius: 999px;
-  background: rgba(255, 247, 234, 0.58);
+  background: rgba(227, 239, 209, 0.72);
 }
 
 .article-directory-panel::-webkit-scrollbar-thumb {
-  border: 2px solid rgba(255, 247, 234, 0.86);
+  border: 2px solid rgba(241, 247, 224, 0.92);
   border-radius: 999px;
-  background: rgba(247, 167, 101, 0.5);
+  background: rgba(93, 140, 92, 0.56);
 }
 
 .article-directory-panel::-webkit-scrollbar-thumb:hover {
-  background: rgba(234, 142, 71, 0.72);
+  background: rgba(78, 119, 80, 0.76);
 }
 
 .article-dot-nav:hover .article-directory-panel,
@@ -3482,9 +3572,9 @@ main {
   display: block;
   padding: 10px 12px;
   border-radius: 16px;
-  background: rgba(255, 247, 234, 0.72);
+  background: transparent;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   line-height: 1.45;
   transition:
     background-color 180ms ease,
@@ -3494,20 +3584,15 @@ main {
 
 .article-directory-link:hover,
 .article-directory-link:focus-visible {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(110, 161, 106, 0.13);
   color: var(--ink);
   transform: translateX(2px);
 }
 
-.article-directory-link--title {
-  background: rgba(132, 208, 238, 0.12);
+.article-directory-link.is-active {
+  background: rgba(110, 161, 106, 0.22);
   color: var(--ink);
   font-weight: 700;
-}
-
-.article-directory-link.is-active {
-  background: rgba(255, 180, 116, 0.18);
-  color: var(--ink);
 }
 
 .about-grid-simple {
@@ -3617,7 +3702,7 @@ main {
   .article-directory-link {
     padding: 8px 10px;
     border-radius: 14px;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     line-height: 1.38;
   }
 }
@@ -3762,4 +3847,222 @@ main {
     border-radius: 0;
     box-shadow: none;
   }
+}
+
+/* Figma illustration system -------------------------------------------------
+   Tangible map objects share the same rendered vocabulary. Terrain layers
+   (grass, paths, ponds and ambient sparks) stay code-native. */
+.tree,
+.house,
+.walker,
+.apple,
+.mailbox,
+.bench,
+.flower-bed,
+.stone,
+.notice-board,
+.crate-stack,
+.picnic,
+.clothesline,
+.lantern-post,
+.cat {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: contain;
+  box-shadow: none;
+  clip-path: none;
+}
+
+.tree {
+  background-image: url("/illustrations/nature-oak.svg");
+}
+
+.district--reading > .tree,
+.district--home > .tree,
+.mobile-hero__walker {
+  background-image: url("/illustrations/nature-pine.svg");
+}
+
+.house,
+.notice-board,
+.lantern-post {
+  background-image: url("/illustrations/ruins-shrine.svg");
+}
+
+.walker {
+  background-image: url("/illustrations/nature-pine.svg");
+}
+
+.apple,
+.stone,
+.cat {
+  background-image: url("/illustrations/nature-rock.svg");
+}
+
+.mailbox,
+.bench,
+.crate-stack,
+.clothesline {
+  background-image: url("/illustrations/nature-log-stack.svg");
+}
+
+.flower-bed,
+.picnic {
+  background-image: url("/illustrations/nature-flowered-bush.svg");
+}
+
+.tree::before,
+.tree::after,
+.house::before,
+.house::after,
+.walker::before,
+.walker::after,
+.apple::before,
+.apple::after,
+.mailbox::before,
+.mailbox::after,
+.bench::before,
+.bench::after,
+.flower-bed::before,
+.flower-bed::after,
+.stone::before,
+.stone::after,
+.notice-board::before,
+.notice-board::after,
+.crate-stack::before,
+.crate-stack::after,
+.picnic::before,
+.picnic::after,
+.clothesline::before,
+.clothesline::after,
+.lantern-post::before,
+.lantern-post::after,
+.cat::before,
+.cat::after {
+  content: none;
+  display: none;
+}
+
+.house__roof,
+.house__body,
+.house__door,
+.walker__head,
+.walker__body {
+  display: none;
+}
+
+.house {
+  width: 104px;
+  height: 124px;
+}
+
+.tree {
+  width: 92px;
+  height: 116px;
+}
+
+.walker {
+  width: 44px;
+  height: 82px;
+}
+
+.apple {
+  width: 18px;
+  height: 18px;
+}
+
+.mailbox,
+.lantern-post {
+  width: 44px;
+  height: 78px;
+}
+
+.bench,
+.crate-stack,
+.clothesline {
+  width: 62px;
+  height: 82px;
+}
+
+.flower-bed,
+.picnic {
+  width: 106px;
+  height: 78px;
+}
+
+.stone,
+.cat {
+  width: 56px;
+  height: 52px;
+}
+
+.notice-board {
+  width: 64px;
+  height: 76px;
+  padding: 0;
+  font-size: 0;
+}
+
+.kite,
+.kite-string,
+.paper-boat {
+  display: none;
+}
+
+.tree,
+.house,
+.walker,
+.mailbox,
+.bench,
+.flower-bed,
+.stone,
+.notice-board,
+.crate-stack,
+.picnic,
+.clothesline,
+.lantern-post,
+.cat {
+  filter:
+    saturate(0.82)
+    brightness(1.04)
+    drop-shadow(0 10px 12px rgba(67, 103, 53, 0.13));
+}
+
+@media (max-width: 720px) {
+  .mobile-hero__tree,
+  .mobile-section__ornament--tree {
+    width: 74px;
+    height: 94px;
+  }
+
+  .mobile-hero__house,
+  .mobile-section__ornament--house {
+    width: 64px;
+    height: 76px;
+  }
+
+  .mobile-hero__flowers,
+  .mobile-section__ornament--flowers {
+    width: 82px;
+    height: 60px;
+  }
+}
+
+/* Keep the field continuous between districts instead of restarting a tint
+   at every section boundary. Decorative glows remain soft and local. */
+.district::after {
+  opacity: 0;
+}
+
+/* The intro already has one dedicated ruins landmark. Remove repeated tokens
+   so the Nature kit remains the dominant visual language. */
+.scene--intro > .house--top-left,
+.scene--intro > .house--top-right,
+.scene--intro > .lantern-post,
+.scene--intro > .apple--3,
+.scene--intro > .apple--4 {
+  display: none;
 }

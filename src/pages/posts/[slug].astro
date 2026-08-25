@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteTabs from "../../components/SiteTabs.astro";
 import { getAllPosts, getPostBySlug } from "../../data/posts";
 import postScript from "../../scripts/post.js?url";
 import "../../styles/style.css";
@@ -65,24 +66,13 @@ const tableOfContents = post
 ---
 
 <BaseLayout title={`${post?.title ?? "文章不存在"} | Crossing Notes`}>
+  <SiteTabs />
   <Fragment slot="head">
     <script type="module" src={postScript}></script>
   </Fragment>
 
   <div class="map-world map-world--plain map-world--article-mobile">
     <div class="map-world__pattern"></div>
-
-    <nav class="hero__hud hero__hud--plain article-desktop-nav" aria-label="Article navigation">
-      <a href="/">首页</a>
-      <a href="/archive">归档</a>
-      <a href="/about">关于</a>
-    </nav>
-
-    <nav class="article-mobile-nav" aria-label="Article navigation">
-      <a href="/">首页</a>
-      <a href="/archive">归档</a>
-      <a href="/about">关于</a>
-    </nav>
 
     <main class="plain-page plain-page--article">
       {
@@ -140,12 +130,9 @@ const tableOfContents = post
           </nav>
 
           <nav class="article-directory-panel" aria-label="文章目录列表">
-            {tableOfContents.map((heading) => (
+            {tableOfContents.slice(1).map((heading) => (
               <a
-                class:list={[
-                  "article-directory-link",
-                  heading.depth === 1 && "article-directory-link--title",
-                ]}
+                class="article-directory-link"
                 href={`#${heading.anchorId}`}
                 data-anchor-id={heading.anchorId}
               >

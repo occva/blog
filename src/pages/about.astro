@@ -1,17 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteTabs from "../components/SiteTabs.astro";
 import "../styles/style.css";
 ---
 
 <BaseLayout title="关于 | Crossing Notes">
+  <SiteTabs />
   <div class="map-world map-world--plain map-world--desktop-only">
     <div class="map-world__pattern"></div>
-
-    <nav class="hero__hud hero__hud--plain" aria-label="About navigation">
-      <a href="/">首页</a>
-      <a href="/archive">归档</a>
-      <a href="/about" aria-current="page">关于</a>
-    </nav>
 
     <main class="plain-page">
       <section class="plain-panel plain-panel--hero">
@@ -42,12 +38,6 @@ import "../styles/style.css";
   </div>
 
   <div class="mobile-world">
-    <nav class="mobile-nav" aria-label="About navigation">
-      <a href="/">首页</a>
-      <a href="/archive">归档</a>
-      <a href="/about" aria-current="page">关于</a>
-    </nav>
-
     <main class="mobile-main mobile-main--plain">
       <section class="mobile-section mobile-section--about mobile-section--plain">
         <div

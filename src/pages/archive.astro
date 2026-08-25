@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteTabs from "../components/SiteTabs.astro";
 import { getAllPosts } from "../data/posts";
 import "../styles/style.css";
 
@@ -20,14 +21,9 @@ const years = Object.keys(groups).sort((left, right) => Number(right) - Number(l
 ---
 
 <BaseLayout title="归档 | Crossing Notes">
+  <SiteTabs />
   <div class="map-world map-world--plain map-world--desktop-only">
     <div class="map-world__pattern"></div>
-
-    <nav class="hero__hud hero__hud--plain" aria-label="Archive navigation">
-      <a href="/">首页</a>
-      <a href="/archive" aria-current="page">归档</a>
-      <a href="/about">关于</a>
-    </nav>
 
     <main class="plain-page">
       <section class="plain-panel plain-panel--hero">
@@ -58,12 +54,6 @@ const years = Object.keys(groups).sort((left, right) => Number(right) - Number(l
   </div>
 
   <div class="mobile-world">
-    <nav class="mobile-nav" aria-label="Archive navigation">
-      <a href="/">首页</a>
-      <a href="/archive" aria-current="page">归档</a>
-      <a href="/about">关于</a>
-    </nav>
-
     <main class="mobile-main mobile-main--plain">
       <section class="mobile-section mobile-section--archive mobile-section--plain">
         <div
