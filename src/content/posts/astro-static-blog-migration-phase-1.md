@@ -26,16 +26,16 @@ create_time: 2026-04-07
 
 ## 迁移时坚持的几个原则
 
-首页原有的 DOM 结构、类名、样式数值和交互节奏都尽量保持不变，迁移重点放在文件组织和构建链路上。
+迁移后把页面结构、共享样式和文章交互明确拆开，避免首页视觉代码继续影响其他页面。
 
 - `src/pages/index.astro`
   承接首页结构
 - `src/layouts/BaseLayout.astro`
   放公共的 HTML shell 和字体配置
-- `src/styles/style.css`
-  保留原始样式和动画定义
-- `src/scripts/home.js`
-  继续承接首页交互逻辑
+- `src/styles/site.css`
+  统一页面布局并保留文章展示规则
+- `src/scripts/post.js`
+  只处理文章目录、代码复制和阅读进度
 
 这样做的好处是后续要改视觉时，大家能明确知道哪些是内容层，哪些是表现层。
 

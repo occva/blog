@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteTabs from "../../components/SiteTabs.astro";
 import { getAllPosts, getPostBySlug } from "../../data/posts";
 import postScript from "../../scripts/post.js?url";
-import "../../styles/style.css";
+import "../../styles/site.css";
 
 export const prerender = import.meta.env.PROD;
 
@@ -71,10 +71,12 @@ const tableOfContents = post
     <script type="module" src={postScript}></script>
   </Fragment>
 
-  <div class="map-world map-world--plain map-world--article-mobile">
-    <div class="map-world__pattern"></div>
+  <div class="article-reading-bar" aria-hidden="true">
+    <span class="article-reading-bar__value"></span>
+  </div>
 
-    <main class="plain-page plain-page--article">
+  <div class="article-page-shell">
+    <main class="article-page">
       {
         post ? (
           <>
@@ -82,7 +84,7 @@ const tableOfContents = post
               class="plain-panel plain-panel--hero article-hero-panel"
               id={tableOfContents[0]?.anchorId}
             >
-              <p class="eyebrow">Article</p>
+              <p class="eyebrow">文章</p>
               <h1 class="plain-title plain-title--article">{post.title}</h1>
               <div class="article-submeta">
                 <time
@@ -99,11 +101,13 @@ const tableOfContents = post
               </div>
             </section>
 
-            <section class="article-layout-simple">
-              <article class="plain-panel article-content-panel">
-                <div class="article-body" set:html={post.html}></div>
-              </article>
-            </section>
+            <article class="plain-panel article-content-panel">
+              <div class="article-body" set:html={post.html}></div>
+            </article>
+
+            <footer class="article-endcap">
+              <a href="/archive">← 返回归档</a>
+            </footer>
           </>
         ) : (
           <section class="plain-panel plain-panel--hero article-hero-panel">
@@ -115,20 +119,19 @@ const tableOfContents = post
     </main>
 
     {
-      post && tableOfContents.length > 0 && (
-        <aside class="article-dot-nav" aria-label="文章目录">
-          <nav class="article-dot-nav__list">
+      post && tableOfContents.length > 1 && (
+        <aside class="article-directory" aria-label="文章目录">
+          <p>目录</p>
+          <nav class="article-dot-nav__list" aria-hidden="true">
             {tableOfContents.map((heading) => (
               <a
                 class="article-dot-link"
                 href={`#${heading.anchorId}`}
                 data-anchor-id={heading.anchorId}
-                data-label={heading.text}
                 aria-label={heading.text}
               />
             ))}
           </nav>
-
           <nav class="article-directory-panel" aria-label="文章目录列表">
             {tableOfContents.slice(1).map((heading) => (
               <a

@@ -3,10 +3,10 @@
 ## Project Structure & Module Organization
 This repository is a small Astro static site. Keep changes close to the current layout.
 
-- `src/pages/index.astro`: homepage markup and section structure.
+- `src/pages/index.astro`: homepage markup and recent-post list.
 - `src/layouts/BaseLayout.astro`: shared HTML shell, fonts, and metadata.
-- `src/styles/style.css`: global site styles, tokens, animations, and responsive rules.
-- `src/scripts/home.js`: browser-only interaction logic.
+- `src/styles/site.css`: page layouts and preserved article presentation rules.
+- `src/scripts/post.js`: article-only interactions such as anchors, copy buttons, and reading progress.
 - `public/`: static assets such as icons.
 - `docs/`: implementation notes, including the Astro migration constraints.
 - `dist/`, `.astro/`, `node_modules/`: generated output; do not edit by hand.
@@ -33,7 +33,7 @@ This project currently relies on build checks and visual regression.
 
 - Run `npm run build` on every change.
 - Manually verify desktop and mobile layouts in `npm run dev` or `npm run preview`.
-- For UI work, check animations, scrolling sections, and pointer interactions from `src/scripts/home.js`.
+- For UI work, check article scrolling, table overflow, and code-copy behavior from `src/scripts/post.js`.
 - If behavior changes, update or add notes in `docs/` when the rationale is not obvious.
 
 ## Commit & Pull Request Guidelines

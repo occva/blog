@@ -1,6 +1,5 @@
 ---
 import "../styles/site-tabs.css";
-import siteTabsScript from "../scripts/site-tabs.js?url";
 
 interface Props {
   title?: string;
@@ -27,6 +26,5 @@ const { title = "Crossing Notes" } = Astro.props;
   </head>
   <body>
     <slot />
-    <script type="module" src={siteTabsScript}></script>
   </body>
 </html>

@@ -2,89 +2,43 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteTabs from "../components/SiteTabs.astro";
 import { getAllPosts } from "../data/posts";
-import "../styles/home-v2.css";
+import "../styles/site.css";
 
 const posts = (await getAllPosts()).slice(0, 3);
 ---
 
 <BaseLayout>
   <SiteTabs />
-  <main class="field-notes">
-    <div class="field-nav">
-      <a class="field-nav__brand" href="/" aria-label="Crossing Notes 首页">
-        <img src="/icons/tree-icon.svg" alt="" aria-hidden="true" />
-        <strong>Crossing Notes</strong>
-      </a>
-    </div>
+  <main class="home-page">
+    <section class="home-intro" aria-labelledby="home-title">
+      <div class="page-container">
+        <h1 id="home-title">Crossing Notes</h1>
+        <p>记录前端开发、独立建站和设计实践。</p>
+      </div>
+    </section>
 
-    <section class="expedition" aria-labelledby="home-title">
-      <div class="expedition__copy">
-        <h1 id="home-title">Crossing<br />Notes</h1>
-        <p class="expedition__intro">这里主要记录 Astro 和前端开发、博客搭建过程，也会整理设计笔记与日常观察。</p>
-        <div class="expedition__actions">
-          <a class="trail-button trail-button--solid" href="#latest">查看最新文章</a>
-          <a class="trail-button" href="/archive">查看全部归档</a>
+    <section class="post-section" aria-labelledby="latest-title">
+      <div class="page-container">
+        <header class="section-header">
+          <h2 id="latest-title">最新文章</h2>
+          <a href="/archive">查看归档</a>
+        </header>
+        <div class="post-list">
+          {posts.map((post) => (
+            <a class="post-row" href={`/posts/${post.slug}`}>
+              <time datetime={post.createTime}>{post.formattedDate}</time>
+              <div>
+                <h3>{post.title}</h3>
+                <p>{post.excerpt}</p>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
-
-      <div class="expedition__world" aria-hidden="true">
-        <div class="terrain-shelf terrain-shelf--hero"></div><div class="water-ring"></div>
-        <img class="world-piece world-piece--waterfall" src="/illustrations/ruins-waterfall.svg" alt="" />
-        <img class="world-piece world-piece--ruins" src="/illustrations/ruins-overgrown.svg" alt="" />
-        <img class="world-piece world-piece--walnut" src="/illustrations/nature-walnut.svg" alt="" />
-        <img class="world-piece world-piece--flower-tree" src="/illustrations/nature-flowering-tree.svg" alt="" />
-        <img class="world-piece world-piece--boulder" src="/illustrations/nature-boulder.svg" alt="" />
-        <img class="world-piece world-piece--fern" src="/illustrations/ruins-fern.svg" alt="" />
-        <img class="world-piece world-piece--grass" src="/illustrations/ruins-grass-patch.svg" alt="" />
-      </div>
     </section>
 
-    <section class="trail-log" id="latest" aria-labelledby="latest-title">
-      <header class="trail-log__header">
-        <h2 id="latest-title">最近更新</h2>
-      </header>
-      <svg class="trail-line" viewBox="0 0 1000 1260" preserveAspectRatio="none" aria-hidden="true"><path d="M720 0 C650 180 310 150 300 360 C290 570 770 500 745 730 C720 930 390 860 430 1110 C446 1200 535 1230 580 1260" /></svg>
-      <img class="trail-prop trail-prop--chestnut" src="/illustrations/nature-chestnut.svg" alt="" aria-hidden="true" />
-      <img class="trail-prop trail-prop--olmec" src="/illustrations/ruins-olmec-head.svg" alt="" aria-hidden="true" />
-      <img class="trail-prop trail-prop--oak" src="/illustrations/nature-oak.svg" alt="" aria-hidden="true" />
-      <img class="trail-prop trail-prop--rock" src="/illustrations/nature-rock.svg" alt="" aria-hidden="true" />
-      <div class="trail-entries">
-        {posts.map((post, index) => (
-          <article class={`trail-entry trail-entry--${index + 1}`}>
-            <div class="trail-entry__marker" aria-hidden="true">0{index + 1}</div>
-            <div class="trail-entry__meta"><time datetime={post.createTime}>{post.formattedDate}</time><span>{post.tags[0] || ["Field note", "Build log", "Observation"][index]}</span></div>
-            <h3><a href={`/posts/${post.slug}`}>{post.title}</a></h3><p>{post.excerpt}</p>
-            <a class="trail-entry__link" href={`/posts/${post.slug}`}>继续阅读 <span aria-hidden="true">↗</span></a>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="district-atlas" aria-labelledby="atlas-title">
-      <header class="district-atlas__header"><h2 id="atlas-title">主题</h2></header>
-      <div class="district-grid">
-        <a class="district-stop district-stop--essay" href="/archive">
-          <div class="district-stop__land" aria-hidden="true"><img src="/illustrations/nature-flowered-bush.svg" alt="" /><img src="/illustrations/nature-pine.svg" alt="" /></div>
-          <h3>随笔与长文</h3><p>个人思考、阶段总结和较完整的主题文章。</p>
-        </a>
-        <a class="district-stop district-stop--build" href="/archive">
-          <div class="district-stop__land" aria-hidden="true"><img src="/illustrations/nature-log-stack.svg" alt="" /><img src="/illustrations/ruins-shrine.svg" alt="" /></div>
-          <h3>开发记录</h3><p>Astro、前端工具、部署过程和博客开发笔记。</p>
-        </a>
-        <a class="district-stop district-stop--pond" href="/archive">
-          <div class="district-stop__land" aria-hidden="true"><img src="/illustrations/ruins-grass-patch.svg" alt="" /><img src="/illustrations/nature-boulder.svg" alt="" /></div>
-          <h3>设计与生活观察</h3><p>界面设计、视觉参考、照片和简短的日常记录。</p>
-        </a>
-      </div>
-    </section>
-
-    <section class="camp-note" aria-labelledby="about-title">
-      <div class="camp-note__grove" aria-hidden="true">
-        <img class="camp-note__tree camp-note__tree--1" src="/illustrations/nature-walnut.svg" alt="" /><img class="camp-note__tree camp-note__tree--2" src="/illustrations/nature-pine.svg" alt="" /><img class="camp-note__tree camp-note__tree--3" src="/illustrations/nature-flowering-tree.svg" alt="" />
-        <img class="camp-note__statue" src="/illustrations/ruins-olmec-head.svg" alt="" /><img class="camp-note__fern" src="/illustrations/ruins-fern.svg" alt="" />
-      </div>
-      <div class="camp-note__copy"><h2 id="about-title">关于</h2><p>文章使用 Markdown 管理，主要分享前端开发、网站搭建和设计过程。</p><a href="/about">了解博客与作者 <span aria-hidden="true">→</span></a></div>
-      <footer class="camp-note__footer"><span>Crossing Notes · 2026</span></footer>
-    </section>
+    <footer class="site-footer">
+      <div class="page-container">Crossing Notes · 2026</div>
+    </footer>
   </main>
 </BaseLayout>
