@@ -4,3 +4,6 @@ dist
 .run
 .wrangler
 *.log
+.dev.vars
+.env
+.env.*

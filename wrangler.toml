@@ -1,3 +1,7 @@
 name = "blog"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-04-08"
+
+[[kv_namespaces]]
+binding = "AUTH_STATE"
+id = "2f19e1be3ec743baac96d4ff6ae5c6a9"

@@ -10,8 +10,9 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "pages:preview": "npm run build && npx wrangler pages dev dist",
-    "pages:deploy": "npm run build && npx wrangler pages deploy"
+    "pages:preview": "npm run build && npx wrangler pages dev dist --kv AUTH_STATE",
+    "pages:deploy": "npm run build && npx wrangler pages deploy",
+    "auth:setup": "node scripts/setup-auth.mjs"
   },
   "devDependencies": {
     "astro": "^7.4.14"
