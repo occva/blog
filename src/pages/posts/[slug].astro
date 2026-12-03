@@ -1,150 +1,77 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import SiteTabs from "../../components/SiteTabs.astro";
 import { getAllPosts, getPostBySlug } from "../../data/posts";
+import "../../styles/article.css";
 import postScript from "../../scripts/post.js?url";
-import "../../styles/site.css";
 
 export const prerender = import.meta.env.PROD;
 
 export async function getStaticPaths() {
   const posts = await getAllPosts();
 
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-  }));
+  return posts.map((post) => ({ params: { slug: post.slug } }));
 }
 
 const slug = Astro.params.slug ?? "";
 const post = await getPostBySlug(slug);
-
 const punctuationPattern = /[!"#$%&'()*+,./:;<=>?@[\\\]^{|}~]/g;
-
 const createAnchorId = (value: string) =>
-  value
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(punctuationPattern, "")
-    .replaceAll("`", "");
-
-const buildTableOfContents = (
-  headings: Array<{
-    depth: number;
-    text: string;
-  }>,
-) => {
+  value.trim().replace(/\s+/g, "-").replace(punctuationPattern, "").replaceAll("`", "");
+const buildTableOfContents = (headings: Array<{ depth: number; text: string }>) => {
   const usedAnchors = new Map<string, number>();
 
   return headings.map((heading) => {
     const baseAnchor = createAnchorId(heading.text) || "section";
     const currentCount = (usedAnchors.get(baseAnchor) ?? 0) + 1;
     const anchorId = currentCount === 1 ? baseAnchor : `${baseAnchor}-${currentCount}`;
-
     usedAnchors.set(baseAnchor, currentCount);
-
-    return {
-      ...heading,
-      anchorId,
-    };
+    return { ...heading, anchorId };
   });
 };
 
-if (!post) {
-  Astro.response.status = 404;
-}
+if (!post) Astro.response.status = 404;
 
 const tags = post?.tags ?? [];
 const tableOfContents = post
   ? buildTableOfContents([
-      {
-        depth: 1,
-        text: post.title,
-      },
+      { depth: 1, text: post.title },
       ...post.headings.filter((heading) => heading.depth === 2),
     ])
   : [];
 ---
 
 <BaseLayout title={`${post?.title ?? "文章不存在"} | Crossing Notes`}>
-  <SiteTabs />
-  <Fragment slot="head">
-    <script type="module" src={postScript}></script>
-  </Fragment>
-
-  <div class="article-reading-bar" aria-hidden="true">
-    <span class="article-reading-bar__value"></span>
-  </div>
-
+  <Fragment slot="head"><script type="module" src={postScript}></script></Fragment>
+  <div class="article-reading-bar" aria-hidden="true"><span class="article-reading-bar__value"></span></div>
   <div class="article-page-shell">
     <main class="article-page">
-      {
-        post ? (
-          <>
-            <section
-              class="plain-panel plain-panel--hero article-hero-panel"
-              id={tableOfContents[0]?.anchorId}
-            >
-              <p class="eyebrow">文章</p>
-              <h1 class="plain-title plain-title--article">{post.title}</h1>
-              <div class="article-submeta">
-                <time
-                  class="article-meta-inline article-date-badge"
-                  datetime={post.createTime}
-                >
-                  {post.formattedDate}
-                </time>
-                <div class="tag-list tag-list--inline">
-                  {tags.map((tag) => (
-                    <span class="tag-badge">{tag}</span>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            <article class="plain-panel article-content-panel">
-              <div class="article-body" set:html={post.html}></div>
-            </article>
-
-            <footer class="article-endcap">
-              <a href="/archive">← 返回归档</a>
-            </footer>
-          </>
-        ) : (
-          <section class="plain-panel plain-panel--hero article-hero-panel">
-            <p class="eyebrow">404</p>
-            <h1 class="plain-title plain-title--article">文章不存在</h1>
+      {post ? (
+        <>
+          <section class="plain-panel plain-panel--hero article-hero-panel" id={tableOfContents[0]?.anchorId}>
+            <p class="eyebrow">文章</p>
+            <h1 class="plain-title plain-title--article">{post.title}</h1>
+            <div class="article-submeta">
+              <time class="article-meta-inline article-date-badge" datetime={post.createTime}>{post.formattedDate}</time>
+              <div class="tag-list tag-list--inline">{tags.map((tag) => <a class="tag-badge" href={`/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}</div>
+            </div>
           </section>
-        )
-      }
+          <article class="plain-panel article-content-panel"><div class="article-body" set:html={post.html}></div></article>
+          <footer class="article-endcap"><a href="/archive">← 返回归档</a></footer>
+        </>
+      ) : (
+        <section class="plain-panel plain-panel--hero article-hero-panel"><p class="eyebrow">404</p><h1 class="plain-title plain-title--article">文章不存在</h1></section>
+      )}
     </main>
-
-    {
-      post && tableOfContents.length > 1 && (
-        <aside class="article-directory" aria-label="文章目录">
-          <p>目录</p>
-          <nav class="article-dot-nav__list" aria-hidden="true">
-            {tableOfContents.map((heading) => (
-              <a
-                class="article-dot-link"
-                href={`#${heading.anchorId}`}
-                data-anchor-id={heading.anchorId}
-                aria-label={heading.text}
-              />
-            ))}
-          </nav>
-          <nav class="article-directory-panel" aria-label="文章目录列表">
-            {tableOfContents.slice(1).map((heading) => (
-              <a
-                class="article-directory-link"
-                href={`#${heading.anchorId}`}
-                data-anchor-id={heading.anchorId}
-              >
-                {heading.text}
-              </a>
-            ))}
-          </nav>
-        </aside>
-      )
-    }
+    {post && tableOfContents.length > 1 && (
+      <aside class="article-directory" aria-label="文章目录">
+        <p>目录</p>
+        <nav class="article-dot-nav__list" aria-hidden="true">
+          {tableOfContents.map((heading) => <a class="article-dot-link" href={`#${heading.anchorId}`} data-anchor-id={heading.anchorId} aria-label={heading.text} />)}
+        </nav>
+        <nav class="article-directory-panel" aria-label="文章目录列表">
+          {tableOfContents.slice(1).map((heading) => <a class="article-directory-link" href={`#${heading.anchorId}`} data-anchor-id={heading.anchorId}>{heading.text}</a>)}
+        </nav>
+      </aside>
+    )}
   </div>
 </BaseLayout>

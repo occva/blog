@@ -1,44 +1,61 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteTabs from "../components/SiteTabs.astro";
 import { getAllPosts } from "../data/posts";
-import "../styles/site.css";
 
-const posts = (await getAllPosts()).slice(0, 3);
+const posts = await getAllPosts();
+
+const groups = posts.reduce<Record<string, typeof posts>>((result, post) => {
+  const year = post.createTime.slice(0, 4);
+
+  if (!result[year]) {
+    result[year] = [];
+  }
+
+  result[year].push(post);
+  return result;
+}, {});
+
+const years = Object.keys(groups).sort((left, right) => Number(right) - Number(left));
 ---
 
 <BaseLayout>
-  <SiteTabs />
-  <main class="home-page">
-    <section class="home-intro" aria-labelledby="home-title">
-      <div class="page-container">
-        <h1 id="home-title">Crossing Notes</h1>
-        <p>记录前端开发、独立建站和设计实践。</p>
+  <main class="index-page">
+    <div class="index-content">
+      <div class="archive">
+        {years.map((year) => (
+          <section class="archive-group" aria-labelledby={`year-${year}`}>
+            <h2 id={`year-${year}`}>{year}</h2>
+            <div class="archive-list">
+              {groups[year].map((post) => (
+                <a
+                  class="archive-row"
+                  href={`/posts/${post.slug}`}
+                  data-tags={JSON.stringify(post.tags)}
+                >
+                  <span>{post.title}</span>
+                  <time datetime={post.createTime}>{post.formattedDate}</time>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
-    </section>
 
-    <section class="post-section" aria-labelledby="latest-title">
-      <div class="page-container">
-        <header class="section-header">
-          <h2 id="latest-title">最新文章</h2>
-          <a href="/archive">查看归档</a>
-        </header>
-        <div class="post-list">
-          {posts.map((post) => (
-            <a class="post-row" href={`/posts/${post.slug}`}>
-              <time datetime={post.createTime}>{post.formattedDate}</time>
-              <div>
-                <h3>{post.title}</h3>
-                <p>{post.excerpt}</p>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <div class="page-container">Crossing Notes · 2026</div>
-    </footer>
+    </div>
   </main>
 </BaseLayout>
+
+<script>
+  const postRows = Array.from(document.querySelectorAll<HTMLElement>(".archive-row"));
+  const yearGroups = Array.from(document.querySelectorAll<HTMLElement>(".archive-group"));
+  const activeTag = new URLSearchParams(window.location.search).get("tag");
+
+  postRows.forEach((row) => {
+    const postTags = JSON.parse(row.dataset.tags ?? "[]") as string[];
+    row.hidden = activeTag !== null && !postTags.includes(activeTag);
+  });
+
+  yearGroups.forEach((group) => {
+    group.hidden = !group.querySelector(".archive-row:not([hidden])");
+  });
+</script>

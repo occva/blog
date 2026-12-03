@@ -5,14 +5,12 @@ import { marked, type Tokens } from "marked";
 
 type PostHeading = {
   depth: number;
-  slug: string;
   text: string;
 };
 
 export interface PostSummary {
   slug: string;
   title: string;
-  excerpt: string;
   tags: string[];
   createTime: string;
   formattedDate: string;
@@ -53,32 +51,6 @@ const normalizeDateValue = (value: string | Date) => {
   return date.toISOString().slice(0, 10);
 };
 
-const stripMarkdown = (value: string) =>
-  value
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`([^`]+)`/g, "$1")
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/^#{1,6}\s+/gm, "")
-    .replace(/[*_>~-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-const buildExcerpt = (markdown: string) => {
-  const paragraphs = markdown
-    .split(/\n\s*\n/)
-    .map((item) => stripMarkdown(item))
-    .filter(Boolean);
-
-  const summary = paragraphs[1] ?? paragraphs[0] ?? "";
-
-  if (summary.length <= 86) {
-    return summary;
-  }
-
-  return `${summary.slice(0, 86).trim()}...`;
-};
-
 const resolveTimestamp = (value: string) => {
   const timestamp = new Date(`${value}T00:00:00`).getTime();
   return Number.isNaN(timestamp) ? 0 : timestamp;
@@ -90,7 +62,6 @@ const extractHeadings = (tokens: Tokens.Generic[]): PostHeading[] =>
       return [
         {
           depth: token.depth,
-          slug: "",
           text: token.text.trim(),
         },
       ];
@@ -136,7 +107,6 @@ const readPostFile = async (fileName: string): Promise<PostEntry> => {
   return {
     slug,
     title: title || frontmatter.title || slug,
-    excerpt: buildExcerpt(content),
     tags,
     createTime,
     formattedDate: createTime,
