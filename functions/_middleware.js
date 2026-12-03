@@ -34,23 +34,20 @@ const constantTimeEqual = (left, right) => {
   return difference === 0;
 };
 
-const derivePasswordHash = async (password, salt, iterations) => {
-  const key = await crypto.subtle.importKey("raw", textEncoder.encode(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", hash: "SHA-256", salt, iterations },
-    key,
-    256,
-  );
-  return new Uint8Array(bits);
+const hashPassword = async (password, salt) => {
+  const passwordBytes = textEncoder.encode(password);
+  const input = new Uint8Array(salt.length + passwordBytes.length);
+  input.set(salt);
+  input.set(passwordBytes, salt.length);
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", input));
 };
 
 const verifyPassword = async (password, verifier) => {
-  const [algorithm, iterationText, saltText, hashText] = verifier.split("$");
-  const iterations = Number(iterationText);
-  if (algorithm !== "pbkdf2-sha256" || !Number.isSafeInteger(iterations) || iterations < 100_000) return false;
+  const [algorithm, saltText, hashText] = verifier.split("$");
+  if (algorithm !== "salted-sha256" || !saltText || !hashText) return false;
 
   try {
-    const actual = await derivePasswordHash(password, base64UrlDecode(saltText), iterations);
+    const actual = await hashPassword(password, base64UrlDecode(saltText));
     return constantTimeEqual(actual, base64UrlDecode(hashText));
   } catch {
     return false;
@@ -91,6 +88,7 @@ const getCookie = (request, name) => {
   }
   return "";
 };
+
 
 const safeNextPath = (value) =>
   typeof value === "string" && value.startsWith("/") && !value.startsWith("//") ? value : "/";
@@ -151,6 +149,9 @@ export async function onRequest(context) {
   if (failureState.lockedUntil > 0) await env.AUTH_STATE.delete(FAILURE_KEY);
 
   const url = new URL(request.url);
+  if (url.pathname === "/__auth/diagnostic") {
+    return new Response("Not Found", { status: 404, headers: noStoreHeaders });
+  }
   if (url.pathname === "/__auth/login" && request.method === "POST") {
     const form = await request.formData();
     const password = form.get("password");

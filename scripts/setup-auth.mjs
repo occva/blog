@@ -1,4 +1,4 @@
-import { randomBytes, pbkdf2Sync } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { chmodSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
@@ -17,10 +17,9 @@ if (!password) {
 
 if (!password) throw new Error("Password cannot be empty.");
 
-const iterations = 210_000;
 const salt = randomBytes(16);
-const hash = pbkdf2Sync(password, salt, iterations, 32, "sha256");
-const verifier = `pbkdf2-sha256$${iterations}$${encode(salt)}$${encode(hash)}`;
+const hash = createHash("sha256").update(salt).update(password).digest();
+const verifier = `salted-sha256$${encode(salt)}$${encode(hash)}`;
 const sessionSecret = encode(randomBytes(32));
 const secrets = {
   AUTH_PASSWORD_VERIFIER: verifier,
