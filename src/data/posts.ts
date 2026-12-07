@@ -13,6 +13,7 @@ export interface PostSummary {
   title: string;
   tags: string[];
   createTime: string;
+  updateTime: string;
   formattedDate: string;
 }
 
@@ -92,6 +93,7 @@ const readPostFile = async (fileName: string): Promise<PostEntry> => {
   const headings = extractHeadings(tokens as Tokens.Generic[]);
   const frontmatter = data as {
     create_time?: string | Date;
+    update_time?: string | Date;
     name?: string;
     tags?: unknown;
     title?: string;
@@ -99,6 +101,7 @@ const readPostFile = async (fileName: string): Promise<PostEntry> => {
   const title = headings.find((heading) => heading.depth === 1)?.text?.trim();
   const slug = frontmatter.name?.trim() || path.basename(fileName, ".md");
   const createTime = normalizeDateValue(frontmatter.create_time ?? "");
+  const updateTime = normalizeDateValue(frontmatter.update_time ?? "");
   const tags = Array.isArray(frontmatter.tags)
     ? frontmatter.tags.filter((tag): tag is string => typeof tag === "string")
     : [];
@@ -109,6 +112,7 @@ const readPostFile = async (fileName: string): Promise<PostEntry> => {
     title: title || frontmatter.title || slug,
     tags,
     createTime,
+    updateTime,
     formattedDate: createTime,
     headings: headings.filter((heading) => heading.depth >= 2),
     html,

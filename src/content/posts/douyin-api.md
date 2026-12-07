@@ -1,3 +1,15 @@
+---
+title: Douyin 接口文档
+tags:
+  - Douyin
+  - API
+  - 接口文档
+name: douyin-api
+create_time: 2026-03-30
+update_time: 2026-12-07
+---
+
+
 # Douyin 接口文档
 
 ## 基础信息

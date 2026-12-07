@@ -51,7 +51,10 @@ const tableOfContents = post
             <p class="eyebrow">文章</p>
             <h1 class="plain-title plain-title--article">{post.title}</h1>
             <div class="article-submeta">
-              <time class="article-meta-inline article-date-badge" datetime={post.createTime}>{post.formattedDate}</time>
+              <time class="article-meta-inline article-date-badge" datetime={post.createTime}>发布于 {post.formattedDate}</time>
+              {post.updateTime && post.updateTime !== post.createTime && (
+                <time class="article-meta-inline article-date-badge" datetime={post.updateTime}>更新于 {post.updateTime}</time>
+              )}
               <div class="tag-list tag-list--inline">{tags.map((tag) => <a class="tag-badge" href={`/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}</div>
             </div>
           </section>
