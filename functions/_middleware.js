@@ -192,6 +192,13 @@ export async function onRequest(context) {
     const response = await context.next();
     const headers = new Headers(response.headers);
     headers.set("cache-control", "private, no-store");
+    if (response.ok && /^\/posts\/[^/]+\.md$/.test(url.pathname)) {
+      // Pages can serve the homepage for a missing static asset.
+      if (headers.get("content-type")?.startsWith("text/html")) {
+        return new Response("Not Found", { status: 404, headers: noStoreHeaders });
+      }
+      headers.set("content-type", "text/markdown; charset=utf-8");
+    }
     return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   }
 

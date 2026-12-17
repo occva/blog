@@ -85,21 +85,35 @@ const listPostFiles = async () => {
     .map((entry) => entry.name);
 };
 
-const readPostFile = async (fileName: string): Promise<PostEntry> => {
-  const filePath = path.join(postsDirectory, fileName);
-  const source = await readFile(filePath, "utf8");
-  const { content, data } = matter(source);
-  const tokens = marked.lexer(content);
-  const headings = extractHeadings(tokens as Tokens.Generic[]);
-  const frontmatter = data as {
+export interface PostSource {
+  slug: string;
+  content: string;
+  frontmatter: {
     create_time?: string | Date;
     update_time?: string | Date;
     name?: string;
     tags?: unknown;
     title?: string;
   };
-  const title = headings.find((heading) => heading.depth === 1)?.text?.trim();
+}
+
+const readPostSource = async (fileName: string): Promise<PostSource> => {
+  const filePath = path.join(postsDirectory, fileName);
+  const source = await readFile(filePath, "utf8");
+  const { content, data: frontmatter } = matter(source);
   const slug = frontmatter.name?.trim() || path.basename(fileName, ".md");
+  return { slug, content, frontmatter };
+};
+
+export const getPostSources = async () => {
+  const fileNames = await listPostFiles();
+  return Promise.all(fileNames.map(readPostSource));
+};
+
+const renderPost = async ({ slug, content, frontmatter }: PostSource): Promise<PostEntry> => {
+  const tokens = marked.lexer(content);
+  const headings = extractHeadings(tokens as Tokens.Generic[]);
+  const title = headings.find((heading) => heading.depth === 1)?.text?.trim();
   const createTime = normalizeDateValue(frontmatter.create_time ?? "");
   const updateTime = normalizeDateValue(frontmatter.update_time ?? "");
   const tags = Array.isArray(frontmatter.tags)
@@ -120,8 +134,8 @@ const readPostFile = async (fileName: string): Promise<PostEntry> => {
 };
 
 export const getAllPosts = async () => {
-  const fileNames = await listPostFiles();
-  const posts = await Promise.all(fileNames.map(readPostFile));
+  const sources = await getPostSources();
+  const posts = await Promise.all(sources.map(renderPost));
 
   return posts.sort(
     (left, right) => resolveTimestamp(right.createTime) - resolveTimestamp(left.createTime),

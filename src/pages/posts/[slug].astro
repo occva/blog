@@ -41,7 +41,10 @@ const tableOfContents = post
 ---
 
 <BaseLayout title={`${post?.title ?? "文章不存在"} | Crossing Notes`}>
-  <Fragment slot="head"><script type="module" src={postScript}></script></Fragment>
+  <Fragment slot="head">
+    {post && <link rel="alternate" type="text/markdown" href={`/posts/${post.slug}.md`} />}
+    <script type="module" src={postScript}></script>
+  </Fragment>
   <div class="article-reading-bar" aria-hidden="true"><span class="article-reading-bar__value"></span></div>
   <div class="article-page-shell">
     <main class="article-page">
